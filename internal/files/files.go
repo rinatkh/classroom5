@@ -58,8 +58,9 @@ func CountLines(path string) (int, error) {
 }
 
 func FileStatus(path string) string {
-	_, err := os.Open(path)
+	file, err := os.Open(path)
 	if err == nil {
+		_ = file.Close()
 		return "exists"
 	}
 	if errors.Is(err, os.ErrNotExist) {
