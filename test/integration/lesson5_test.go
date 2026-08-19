@@ -21,7 +21,7 @@ func TestCommands(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		t := tt
+		tt := tt
 		t.Run(tt.command, func(t *testing.T) {
 			arguments := append([]string{"run", "../../cmd/" + tt.command}, tt.args...)
 			out, err := exec.Command("go", arguments...).CombinedOutput()
