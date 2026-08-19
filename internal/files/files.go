@@ -27,13 +27,23 @@ func CopyFile(srcPath, dstPath string) error {
 	if err != nil {
 		return err
 	}
-	defer src.Close()
+	defer func(src *os.File) {
+		errClose := src.Close()
+		if errClose != nil {
+			err = errClose
+		}
+	}(src)
 
 	dst, err := os.Create(dstPath)
 	if err != nil {
 		return err
 	}
-	defer dst.Close()
+	defer func(dst *os.File) {
+		errClose := dst.Close()
+		if errClose != nil {
+			err = errClose
+		}
+	}(dst)
 
 	_, err = io.Copy(dst, src)
 	return err
