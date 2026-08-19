@@ -7,13 +7,15 @@ BIN_DIR := bin
 COVERAGE_FILE ?= coverage.out
 COVERAGE_THRESHOLD ?= 80.0
 PACKAGE_FILE ?= $(BIN_DIR)/classroom5-linux-amd64.tar.gz
-CMDS := 01_interfaces 02_methodsets 03_io 04_files 05_common
+CMDS := 01_interfaces 02_methodsets 03_io 04_args 05_files 06_common
 
-.PHONY: help deps-check mod-check fmt fmt-check vet test test-unit test-integration test-race coverage coverage-check build package clean run-all ci compile test-interfaces test-methodsets test-io test-files test-common $(addprefix run-,$(CMDS))
+.PHONY: help deps-check mod-check fmt fmt-check vet test test-unit test-integration test-race coverage coverage-check build package clean run-all ci compile test-interfaces test-methodsets test-io test-args test-files test-common $(addprefix run-,$(CMDS))
 
 help:
 	@echo "Available commands:"
 	@echo "  make run-all          - run all examples"
+	@echo "  make run-04_args      - run cmd with demo arguments"
+	@echo "  make test-args        - run command-line argument tests"
 	@echo "  make test-unit        - run unit tests"
 	@echo "  make test-integration - run cmd integration tests"
 	@echo "  make ci               - full local CI"
@@ -61,6 +63,9 @@ test-methodsets:
 test-io:
 	$(GO) test ./internal/ioflow/...
 
+test-args:
+	$(GO) test ./internal/cliargs/...
+
 test-files:
 	$(GO) test ./internal/files/...
 
@@ -82,7 +87,10 @@ coverage-check: coverage
 	}'
 
 run-all:
-	@for cmd in $(CMDS); do echo "== $$cmd =="; $(GO) run ./cmd/$$cmd; done
+	@for cmd in $(CMDS); do \
+		echo "== $$cmd =="; \
+		if [ "$$cmd" = "04_args" ]; then $(GO) run ./cmd/$$cmd "Maria Petrova" 2; else $(GO) run ./cmd/$$cmd; fi; \
+	done
 
 run-01_interfaces:
 	$(GO) run ./cmd/01_interfaces
@@ -90,10 +98,12 @@ run-02_methodsets:
 	$(GO) run ./cmd/02_methodsets
 run-03_io:
 	$(GO) run ./cmd/03_io
-run-04_files:
-	$(GO) run ./cmd/04_files
-run-05_common:
-	$(GO) run ./cmd/05_common
+run-04_args:
+	$(GO) run ./cmd/04_args "Maria Petrova" 2
+run-05_files:
+	$(GO) run ./cmd/05_files
+run-06_common:
+	$(GO) run ./cmd/06_common
 
 build:
 	@mkdir -p $(BIN_DIR)

@@ -24,20 +24,29 @@
 4. Показать `bytes.Buffer` как writer для тестов.
 5. Запустить `make run-03_io`.
 
-## 4. Файлы — 15–18 минут
+## 4. Аргументы командной строки — 10–12 минут
+
+1. Открыть `cmd/04_args/main.go` и показать, что `os.Args` имеет тип `[]string`.
+2. Объяснить: `os.Args[0]` — путь запуска программы, а пользовательские аргументы начинаются с `os.Args[1:]`.
+3. Запустить `go run ./cmd/04_args "Maria Petrova" 2` и показать, что кавычки сохраняют имя с пробелом как один аргумент.
+4. Открыть `internal/cliargs/cliargs.go`: `main` передаёт аргументы и `os.Stdout`, а `Parse` и `Run` содержат проверяемую логику.
+5. Запустить `make test-args`, затем показать integration-тест с теми же аргументами.
+6. Спросить: почему нельзя читать `os.Args[1]` до проверки длины слайса?
+
+## 5. Файлы — 15–18 минут
 
 1. Открыть `internal/files/files.go`.
 2. Сравнить `os.ReadFile` / `os.WriteFile` и `os.Open` / `os.Create`.
 3. Показать `defer Close` сразу после успешного открытия файла.
 4. Показать `bufio.Scanner` и обязательный `scanner.Err()`.
 5. Показать `errors.Is(err, os.ErrNotExist)`.
-6. Запустить `make run-04_files`.
+6. Запустить `make run-05_files`.
 
-## 5. Общий пример и тесты — 10–12 минут
+## 6. Общий пример и тесты — 10–12 минут
 
 1. Открыть `internal/common/common.go`.
 2. Показать маленький интерфейс `Storage`.
 3. Сравнить `MemoryStorage` и `DiskStorage`.
-4. Запустить `make run-05_common`.
+4. Запустить `make run-06_common`.
 5. Открыть unit-тесты и integration-тесты.
 6. Завершить `make ci`.
